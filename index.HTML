@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Конвертер валют | Курсы покупки/продажи</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>💱 Конвертер валют</h1>
+      <p class="subhead">Онлайн‑курсы • 8 валют</p>
+    </header>
+
+    <!-- Основной конвертер -->
+    <div class="card">
+      <div class="converter-form">
+        <div class="input-group">
+          <label>💰 Сумма</label>
+          <input type="number" id="amount" value="100" step="any" placeholder="Введите число">
+        </div>
+        <div class="input-group">
+          <label>📤 Из валюты</label>
+          <select id="fromCurrency"></select>
+        </div>
+        <div class="input-group">
+          <label>📥 В валюту</label>
+          <select id="toCurrency"></select>
+        </div>
+        <button id="convertBtn" class="convert-btn">✨ Конвертировать</button>
+        <div id="resultArea" class="result-area">
+          <span class="result-label">Результат:</span>
+          <span id="conversionResult">—</span>
+          <div id="rateHint" class="rate-hint"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Таблица курсов покупки/продажи к рублю -->
+    <div class="card rates-card">
+      <h3>📊 Курсы обмена к рублю (RUB)</h3>
+      <div class="exchange-rates" id="exchangeRates">
+        <!-- Здесь динамически будет таблица -->
+      </div>
+    </div>
+
+    <!-- Кнопка показа/скрытия истории -->
+    <div class="history-toggle">
+      <button id="toggleHistoryBtn" class="history-btn">📜 Прошлые операции</button>
+    </div>
+
+    <!-- Скрытый блок истории -->
+    <div id="historyBlock" class="card history-card hidden">
+      <h3>📜 История операций (последние 10)</h3>
+      <div id="historyList" class="history-list">
+        <div class="empty-history">Нет операций</div>
+      </div>
+      <button id="clearHistoryBtn" class="clear-history">🗑 Очистить историю</button>
+    </div>
+
+    <footer>
+      <small>Курсы из открытого API (exchangerate-api.com). Кэш 1 час. Обновите страницу для загрузки новых курсов.<br>Курс покупки = средний курс × 0.98, курс продажи = средний курс × 1.02.</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
